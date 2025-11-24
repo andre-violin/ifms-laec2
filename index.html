@@ -1,0 +1,3664 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Educational Platform - HTML & CSS</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navigation Toggle Button -->
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+      <span class="nav-toggle__icon"></span>
+    </button>
+
+    <!-- Main Navigation -->
+    <nav class="nav-main" id="navMain">
+      <div class="nav-brand">A.L.V.</div>
+
+      <div class="nav-section">
+        <div class="nav-section__title">CSS Grid</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#grid" class="nav-link" data-section="grid">Introdução</a>
+          </li>
+          <li class="nav-item">
+            <a
+              href="#grid-container"
+              class="nav-link"
+              data-section="grid-container"
+              >Container</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#grid-gap" class="nav-link" data-section="grid-gap">Gap</a>
+          </li>
+          <li class="nav-item">
+            <a href="#grid-areas" class="nav-link" data-section="grid-areas"
+              >Template Areas</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#grid-items" class="nav-link" data-section="grid-items"
+              >Grid Items</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              href="#grid-alignment"
+              class="nav-link"
+              data-section="grid-alignment"
+              >Alinhamento</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              href="#grid-responsive"
+              class="nav-link"
+              data-section="grid-responsive"
+              >Responsivo</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              href="#grid-advanced"
+              class="nav-link"
+              data-section="grid-advanced"
+              >Avançado</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              href="#grid-examples"
+              class="nav-link"
+              data-section="grid-examples"
+              >Exemplos</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="viewport-full">
+      <!-- Section: Introduction -->
+      <section class="content-section active" id="intro" data-section="intro">
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="visual-element animate-scale">
+              <!-- Visual representation -->
+              <img src="/assets/images/css3.svg" alt="CSS3 Logo" style="width: 80%; height: auto;" />
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <span class="breadcrumb__link">Home</span>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Introdução</span>
+              </div>
+            </div>
+
+            <h1 class="heading-display animate-slide-right">
+              Bem-vindo ao<br />
+              <span style="color: var(--color-accent)">HTML & CSS</span>
+            </h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-8) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Aprenda os fundamentos do desenvolvimento web moderno através de
+              conceitos claros, exemplos visuais e prática hands-on.
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat">
+                <div class="stat__label">Módulos</div>
+                <div class="stat__value">9</div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Exemplos</div>
+                <div class="stat__value">50+</div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Duração</div>
+                <div class="stat__value">
+                  12h
+                  <span class="stat__unit">aprox</span>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Nível</div>
+                <div class="stat__value">Iniciante</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary btn-large"
+                onclick="navigateToSection('grid')"
+              >
+                Começar Aprendizado
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: CSS Grid - Introduction -->
+      <section class="content-section" id="grid" data-section="grid">
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Grid Básico</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 16px;
+                    width: 100%;
+                    max-width: 400px;
+                  "
+                >
+                  <div
+                    style="
+                      background: var(--color-primary);
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    1
+                  </div>
+                  <div
+                    style="
+                      background: var(--color-primary);
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    2
+                  </div>
+                  <div
+                    style="
+                      background: var(--color-primary);
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    3
+                  </div>
+                  <div
+                    style="
+                      background: var(--color-accent);
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      grid-column: span 2;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    4 (span 2)
+                  </div>
+                  <div
+                    style="
+                      background: var(--color-primary);
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    5
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.item-large {
+  grid-column: span 2;
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#intro" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span class="breadcrumb__link">Layouts</span>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>CSS Grid</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Layouts</span>
+            </div>
+
+            <h1 class="heading-1">CSS Grid Layout</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Sistema de layout bidimensional que permite criar layouts
+              complexos trabalhando com linhas e colunas simultaneamente.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">Por que usar Grid?</h3>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-3);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div
+                style="display: flex; align-items: center; gap: var(--space-3)"
+              >
+                <span style="font-size: 1.5rem">✅</span>
+                <span class="body-base">Layout 2D (linhas + colunas)</span>
+              </div>
+              <div
+                style="display: flex; align-items: center; gap: var(--space-3)"
+              >
+                <span style="font-size: 1.5rem">✅</span>
+                <span class="body-base">Código limpo e intuitivo</span>
+              </div>
+              <div
+                style="display: flex; align-items: center; gap: var(--space-3)"
+              >
+                <span style="font-size: 1.5rem">✅</span>
+                <span class="body-base"
+                  >Controle preciso de posicionamento</span
+                >
+              </div>
+              <div
+                style="display: flex; align-items: center; gap: var(--space-3)"
+              >
+                <span style="font-size: 1.5rem">✅</span>
+                <span class="body-base">Responsivo nativamente</span>
+              </div>
+            </div>
+
+            <div class="stats-grid" style="margin: var(--space-8) 0">
+              <div class="stat">
+                <div class="stat__label">Suporte</div>
+                <div class="stat__value" style="font-size: var(--text-2xl)">
+                  96%
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Desde</div>
+                <div class="stat__value" style="font-size: var(--text-2xl)">
+                  2017
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Propriedades</div>
+                <div class="stat__value" style="font-size: var(--text-2xl)">
+                  20+
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-container')"
+              >
+                Começar: Container
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('flexbox')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Container Properties -->
+      <section
+        class="content-section"
+        id="grid-container"
+        data-section="grid-container"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Template Columns</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 100px 200px 1fr;
+                    gap: 12px;
+                    width: 100%;
+                    max-width: 450px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-size: 0.8rem;
+                      font-weight: bold;
+                      padding: 8px;
+                      text-align: center;
+                    "
+                  >
+                    100px
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-size: 0.8rem;
+                      font-weight: bold;
+                      padding: 8px;
+                      text-align: center;
+                    "
+                  >
+                    200px
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-size: 0.8rem;
+                      font-weight: bold;
+                      padding: 8px;
+                      text-align: center;
+                    "
+                  >
+                    1fr (resto)
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-columns: 100px 200px 1fr;
+  gap: 12px;
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Container</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-primary">Container</span>
+            </div>
+
+            <h1 class="heading-1">Grid Container</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              O container define a estrutura do grid através de suas
+              propriedades.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">display: grid</h3>
+            <div class="code-block" style="margin: var(--space-4) 0">
+.container {
+  display: grid;
+  /* ou inline-grid */
+}
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              grid-template-columns
+            </h3>
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Define o número e tamanho das colunas.
+            </p>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-3);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <code class="code-inline"
+                  >grid-template-columns: 1fr 1fr 1fr;</code
+                >
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  3 colunas iguais
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline"
+                  >grid-template-columns: repeat(3, 1fr);</code
+                >
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Mesmo resultado usando repeat()
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline"
+                  >grid-template-columns: 200px auto 1fr;</code
+                >
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Tamanhos mistos
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                💡 Unidade fr
+              </h4>
+              <p class="body-base" style="color: var(--color-text-secondary)">
+                <code class="code-inline">fr</code> (fração) distribui o espaço
+                disponível proporcionalmente.
+                <code class="code-inline">1fr 3fr</code> = 25% e 75%
+              </p>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'container-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'container-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="container-css" class="tab-content active">
+              <div class="code-block">
+/* Exemplo completo */
+
+.equal-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.repeat-equal-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Variações de colunas */
+.mixed-sizes {
+  display: grid;
+  grid-template-columns: 200px 1fr 2fr;
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.auto-columns {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.item {
+  background: #6b7affff;
+}
+              </div>
+            </div>
+
+            <div id="container-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Grid com tamanhos iguais --&gt;
+&lt;div class="equal-columns"&gt;
+  &lt;div class="item"&gt;Sidebar (1fr)&lt;/div&gt;
+  &lt;div class="item"&gt;Main (1fr)&lt;/div&gt;
+  &lt;div class="item"&gt;Extra (1fr)&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid com 3 colunas iguais --&gt;
+&lt;div class="repeat-equal-columns"&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;
+  &lt;div class="item"&gt;Item 2&lt;/div&gt;
+  &lt;div class="item"&gt;Item 3&lt;/div&gt;
+  &lt;div class="item"&gt;Item 4&lt;/div&gt;
+  &lt;div class="item"&gt;Item 5&lt;/div&gt;
+  &lt;div class="item"&gt;Item 6&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid com tamanhos mistos --&gt;
+&lt;div class="mixed-sizes"&gt;
+  &lt;div class="item"&gt;Sidebar (200px)&lt;/div&gt;
+  &lt;div class="item"&gt;Main (1fr)&lt;/div&gt;
+  &lt;div class="item"&gt;Extra (2fr)&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid com tamanhos automáticos --&gt;
+&lt;div class="auto-columns"&gt;
+  &lt;div class="item"&gt;Sidebar (auto)&lt;/div&gt;
+  &lt;div class="item"&gt;Main (1fr)&lt;/div&gt;
+  &lt;div class="item"&gt;Extra (auto)&lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-gap')"
+              >
+                Próximo: Gap
+              </button>
+              <button class="btn btn-ghost" onclick="navigateToSection('grid')">
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Gap -->
+      <section class="content-section" id="grid-gap" data-section="grid-gap">
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Row & Column Gap</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    row-gap: 30px;
+                    column-gap: 15px;
+                    width: 100%;
+                    max-width: 400px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 70px;
+                      border-radius: var(--radius-md);
+                    "
+                  ></div>
+                </div>
+                <div
+                  style="
+                    margin-top: 20px;
+                    text-align: center;
+                    font-size: 0.85rem;
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  row-gap: 30px | column-gap: 15px
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 15px; /* row column */
+  
+  /* Ou separadamente: */
+  row-gap: 30px;
+  column-gap: 15px;
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Gap</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-primary">Container</span>
+            </div>
+
+            <h1 class="heading-1">Gap (Espaçamento)</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Define o espaçamento entre linhas e colunas do grid.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">Propriedade gap</h3>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-4);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <code class="code-inline">gap: 20px;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  20px para linhas e colunas
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline">gap: 30px 15px;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  30px linhas, 15px colunas
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline"
+                  >row-gap: 30px;<br />column-gap: 15px;</code
+                >
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Forma expandida
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: #fff3cd;
+                border-left: 4px solid #ffc107;
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                📝 Nota
+              </h4>
+              <p class="body-base">
+                O gap cria espaçamento apenas <strong>entre</strong> os itens,
+                não nas bordas externas do container.
+              </p>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              Comparação Visual
+            </h3>
+
+            <div class="stats-grid" style="margin: var(--space-6) 0">
+              <div class="stat">
+                <div class="stat__label">Sem Gap</div>
+                <div class="stat__value" style="font-size: var(--text-xl)">
+                  0px
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Gap Normal</div>
+                <div class="stat__value" style="font-size: var(--text-xl)">
+                  16px
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat__label">Gap Grande</div>
+                <div class="stat__value" style="font-size: var(--text-xl)">
+                  32px
+                </div>
+              </div>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button class="tab active" onclick="switchTab(event, 'gap-css')">
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'gap-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="gap-css" class="tab-content active">
+              <div class="code-block">
+/* Gap uniforme */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Gaps diferentes */
+.container-custom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 15px; /* row column */
+  margin: 50px 0;
+}
+
+/* Forma expandida */
+.container-expanded {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 30px;
+  column-gap: 15px;
+  margin: 50px 0;
+}
+
+.item {
+  background: #6b7affff;
+}}
+              </div>
+            </div>
+
+            <div id="gap-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Gap uniforme de 20px --&gt;
+&lt;div class="container"&gt;
+  &lt;div class="item"&gt;1&lt;/div&gt;
+  &lt;div class="item"&gt;2&lt;/div&gt;
+  &lt;div class="item"&gt;3&lt;/div&gt;
+  &lt;div class="item"&gt;4&lt;/div&gt;
+  &lt;div class="item"&gt;5&lt;/div&gt;
+  &lt;div class="item"&gt;6&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gaps customizados --&gt;
+&lt;div class="container-custom"&gt;
+  &lt;div class="item"&gt;Item A&lt;/div&gt;
+  &lt;div class="item"&gt;Item B&lt;/div&gt;
+  &lt;div class="item"&gt;Item C&lt;/div&gt;
+  &lt;div class="item"&gt;Item D&lt;/div&gt;
+  &lt;div class="item"&gt;Item E&lt;/div&gt;
+  &lt;div class="item"&gt;Item F&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Gaps customizados - Forma expandida --&gt;
+&lt;div class="container-expanded"&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;
+  &lt;div class="item"&gt;Item 2&lt;/div&gt;
+  &lt;div class="item"&gt;Item 3&lt;/div&gt;
+  &lt;div class="item"&gt;Item 4&lt;/div&gt;
+  &lt;div class="item"&gt;Item 5&lt;/div&gt;
+  &lt;div class="item"&gt;Item 6&lt;/div&gt;
+&lt;/div&gt;  
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-areas')"
+              >
+                Próximo: Template Areas
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-container')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Template Areas -->
+      <section
+        class="content-section"
+        id="grid-areas"
+        data-section="grid-areas"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Template Areas</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: 1fr 1fr 1fr;
+                    grid-template-rows: 60px 150px 60px;
+                    grid-template-areas:
+                      'header header header'
+                      'sidebar main main'
+                      'footer footer footer';
+                    gap: 12px;
+                    width: 100%;
+                    max-width: 450px;
+                  "
+                >
+                  <div
+                    style="
+                      grid-area: header;
+                      background: #ff6b6b;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    HEADER
+                  </div>
+                  <div
+                    style="
+                      grid-area: sidebar;
+                      background: #4ecdc4;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    SIDEBAR
+                  </div>
+                  <div
+                    style="
+                      grid-area: main;
+                      background: #45b7d1;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    MAIN
+                  </div>
+                  <div
+                    style="
+                      grid-area: footer;
+                      background: #96ceb4;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    FOOTER
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+}
+
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Template Areas</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Container</span>
+            </div>
+
+            <h1 class="heading-1">Grid Template Areas</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Cria layouts nomeados de forma visual e intuitiva.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">Como Funciona</h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-4) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Defina áreas nomeadas no container e atribua aos itens:
+            </p>
+
+            <div class="code-block" style="margin: var(--space-6) 0">
+/* 1. Define as áreas no container */
+.container {
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+}
+
+/* 2. Atribui itens às áreas */
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              Células Vazias
+            </h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Use ponto (.) para células vazias:
+            </p>
+
+            <div class="code-block" style="margin: var(--space-4) 0">
+grid-template-areas:
+  "header header header"
+  "sidebar main ."
+  "footer footer footer";
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                ✨ Vantagens
+              </h4>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-2);
+                "
+              >
+                <p class="body-base">• Visualização clara da estrutura</p>
+                <p class="body-base">• Fácil reorganização</p>
+                <p class="body-base">• Código mais legível</p>
+                <p class="body-base">• Perfeito para layouts complexos</p>
+              </div>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'areas-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'areas-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="areas-css" class="tab-content active">
+              <div class="code-block">
+/* Layout com áreas nomeadas */
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: 120px 1fr 60px;
+  gap: 1rem;
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+  background: #ff6376ff;
+}
+.sidebar {
+  grid-area: sidebar;
+  background: #63fcffff;
+}
+.main {
+  grid-area: main;
+  background: #63b9ffff;
+}
+.footer {
+  grid-area: footer;
+  background: #63ffc1ff;
+}
+              </div>
+            </div>
+
+            <div id="areas-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="container"&gt;
+  &lt;header class="header"&gt;
+    &lt;h1&gt;Site Title&lt;/h1&gt;
+    &lt;nav&gt;Navigation here&lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;aside class="sidebar"&gt;
+    &lt;h2&gt;Sidebar&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Link 1&lt;/li&gt;
+      &lt;li&gt;Link 2&lt;/li&gt;
+      &lt;li&gt;Link 3&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+
+  &lt;main class="main"&gt;
+    &lt;h2&gt;Main Content&lt;/h2&gt;
+    &lt;p&gt;Your main content goes here...&lt;/p&gt;
+    &lt;article&gt;Article content&lt;/article&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="footer"&gt;
+    &lt;p&gt;© 2025 My Website&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              Exemplo com Célula Vazia
+            </h3>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'areas-css-null')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'areas-html-null')">
+                HTML
+              </button>
+            </div>
+
+            <div id="areas-css-null" class="tab-content active">
+              <div class="code-block">
+/* Com células vazias */
+.layout-sparse {
+  display: grid;
+  grid-template-areas:
+    "logo nav nav nav"
+    "sidebar main . ads"
+    "footer footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: 80px 1fr 60px;
+  gap: 1rem;
+  min-height: 100vh;
+}
+.logo {
+  grid-area: logo;
+  background: #ff6376ff;
+  padding: 1rem;
+}
+.nav {
+  grid-area: nav;
+  background: #ffa563ff;
+  padding: 1rem;
+}
+.sidebar {
+  grid-area: sidebar;
+  background: #63fcffff;
+  padding: 1rem;
+}
+.main {
+  grid-area: main;
+  background: #63b9ffff;
+  padding: 1rem;
+}
+.ads {
+  grid-area: ads;
+  background: #b963ffff;
+  padding: 1rem;
+}
+.footer {
+  grid-area: footer;
+  background: #63ffc1ff;
+  padding: 1rem;
+}
+              </div>
+            </div>
+
+            <div id="areas-html-null" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Layout com células vazias --&gt;
+&lt;div class="container layout-sparse"&gt;
+  &lt;div class="logo"&gt;
+    &lt;h2&gt;Logo&lt;/h2&gt;
+  &lt;/div&gt;
+
+  &lt;nav class="nav"&gt;
+    &lt;p&gt;Navigation Menu&lt;/p&gt;
+  &lt;/nav&gt;
+
+  &lt;aside class="sidebar"&gt;
+    &lt;h3&gt;Sidebar&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Item 1&lt;/li&gt;
+      &lt;li&gt;Item 2&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+
+  &lt;main class="main"&gt;
+    &lt;h3&gt;Main Content&lt;/h3&gt;
+    &lt;p&gt;Conteúdo principal aqui. Note que há uma célula vazia ao lado.&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;aside class="ads"&gt;
+    &lt;h3&gt;Ads&lt;/h3&gt;
+    &lt;p&gt;Anúncios&lt;/p&gt;
+  &lt;/aside&gt;
+
+  &lt;footer class="footer"&gt;
+    &lt;p&gt;© 2025 Layout Sparse&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary my-4"
+                onclick="navigateToSection('grid-items')"
+              >
+                Próximo: Grid Items
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-gap')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Items -->
+      <section
+        class="content-section"
+        id="grid-items"
+        data-section="grid-items"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Grid Column & Row</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    grid-template-rows: repeat(3, 80px);
+                    gap: 10px;
+                    width: 100%;
+                    max-width: 450px;
+                  "
+                >
+                  <div
+                    style="
+                      grid-column: 1 / 3;
+                      grid-row: 1 / 3;
+                      background: #ff6b6b;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                      font-size: 0.9rem;
+                    "
+                  >
+                    span 2x2
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    3
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    4
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    5
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    6
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    7
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    8
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    9
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.item-large {
+  grid-column: 1 / 3;  /* linha 1 até 3 */
+  grid-row: 1 / 3;     /* linha 1 até 3 */
+  
+  /* Ou usando span: */
+  grid-column: span 2;
+  grid-row: span 2;
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Grid Items</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Items</span>
+            </div>
+
+            <h1 class="heading-1">Grid Items</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Controle individual de posicionamento e tamanho dos itens.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">grid-column / grid-row</h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Define a posição através das linhas do grid:
+            </p>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-3);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <code class="code-inline">grid-column: 1 / 3;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Da linha 1 até linha 3 (ocupa 2 colunas)
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline">grid-column: span 2;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Ocupa 2 colunas (forma simplificada)
+                </p>
+              </div>
+              <div class="card">
+                <code class="code-inline">grid-column: 1 / -1;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Da primeira até a última linha
+                </p>
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              grid-area
+            </h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Atalho para definir tudo de uma vez:
+            </p>
+
+            <div class="code-block" style="margin: var(--space-4) 0">
+/* grid-area: row-start / col-start / row-end / col-end */
+.item {
+  grid-area: 1 / 1 / 3 / 3;
+}
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                💡 Dica
+              </h4>
+              <p class="body-base" style="color: var(--color-text-secondary)">
+                Números negativos contam do fim:
+                <code class="code-inline">-1</code> é a última linha,
+                <code class="code-inline">-2</code> é a penúltima, etc.
+              </p>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'items-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'items-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="items-css" class="tab-content active">
+              <div class="code-block">
+/* Grid com items posicionados */
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+}
+
+.item {
+  background: #7070ffff;
+}
+
+/* Item que ocupa 2 colunas e 2 linhas */
+.item-large {
+  grid-column: 1 / 3;
+  grid-row: 1 / 3;
+  background: #ff7070ff;
+}
+
+/* Usando span */
+.item-wide {
+  grid-column: span 2;
+  background: #ff70d9ff;
+}
+
+.item-tall {
+  grid-row: span 2;
+}
+
+/* Linha completa */
+.item-full {
+  grid-column: 1 / -1;
+}
+
+/* Atalho grid-area */
+.item-positioned {
+  grid-area: 2 / 2 / 4 / 4;
+  background: #7070ffff;
+  /* row-start / col-start / row-end / col-end */
+}
+              </div>
+            </div>
+
+            <div id="items-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="container"&gt;
+  &lt;!-- Item grande: 2x2 --&gt;
+  &lt;div class="item item-large"&gt;
+    Featured Item
+  &lt;/div&gt;
+  
+  &lt;!-- Items normais --&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;
+  &lt;div class="item"&gt;Item 2&lt;/div&gt;
+  
+  &lt;!-- Item largo: 2 colunas --&gt;
+  &lt;div class="item item-wide"&gt;
+    Wide Item
+  &lt;/div&gt;
+  
+  &lt;!-- Item alto: 2 linhas --&gt;
+  &lt;div class="item item-tall"&gt;
+    Tall Item
+  &lt;/div&gt;
+  
+  &lt;div class="item"&gt;Item 3&lt;/div&gt;
+  &lt;div class="item"&gt;Item 4&lt;/div&gt;
+  
+  &lt;!-- Item linha completa --&gt;
+  &lt;div class="item item-full"&gt;
+    Full Width Item
+  &lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-alignment')"
+              >
+                Próximo: Alinhamento
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-areas')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Alignment -->
+      <section
+        class="content-section"
+        id="grid-alignment"
+        data-section="grid-alignment"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Justify & Align</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(3, 100px);
+                    grid-template-rows: 100px;
+                    gap: 12px;
+                    justify-content: center;
+                    align-items: center;
+                    width: 100%;
+                    height: 200px;
+                    background: #f8f8f8;
+                    border-radius: var(--radius-lg);
+                    padding: 20px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 60px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    A
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 60px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    B
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 60px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    C
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  justify-content: center;  /* horizontal */
+  align-items: center;      /* vertical */
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Alinhamento</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-primary">Container</span>
+            </div>
+
+            <h1 class="heading-1">Alinhamento</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Controle preciso do alinhamento do grid e dos itens.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">Propriedades do Container</h3>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-4);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <div class="label">justify-content</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Alinha o grid horizontalmente<br />
+                  <code
+                    class="code-inline"
+                    style="margin-top: 4px; display: inline-block"
+                    >start | end | center | stretch | space-around |
+                    space-between | space-evenly</code
+                  >
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="label">align-content</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Alinha o grid verticalmente<br />
+                  <code
+                    class="code-inline"
+                    style="margin-top: 4px; display: inline-block"
+                    >start | end | center | stretch | space-around |
+                    space-between | space-evenly</code
+                  >
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="label">justify-items</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Alinha itens dentro das células (horizontal)<br />
+                  <code
+                    class="code-inline"
+                    style="margin-top: 4px; display: inline-block"
+                    >start | end | center | stretch</code
+                  >
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="label">align-items</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Alinha itens dentro das células (vertical)<br />
+                  <code
+                    class="code-inline"
+                    style="margin-top: 4px; display: inline-block"
+                    >start | end | center | stretch</code
+                  >
+                </p>
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              Propriedades do Item
+            </h3>
+
+            <div class="code-block" style="margin: var(--space-4) 0">
+.item {
+  justify-self: center;  /* horizontal */
+  align-self: end;       /* vertical */
+  
+  /* Atalho: */
+  place-self: end center;
+}
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'align-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'align-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="align-css" class="tab-content active">
+              <div class="code-block">
+/* Alinhamento do container */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(2, 100px);
+  gap: 10px;
+  height: 400px;
+
+  /* Alinhar todo o grid */
+  justify-content: center; /* horizontal */
+  align-content: center; /* vertical */
+
+  /* Alinhar items dentro das células */
+  justify-items: center; /* horizontal */
+  align-items: center; /* vertical */
+}
+
+.item {
+  background-color: #8ca0ff;
+  border: 1px solid #000;
+  width: 80px;
+  height: 80px;
+}
+
+/* Alinhamento individual do item */
+.item-special {
+  justify-self: end; /* horizontal */
+  align-self: start; /* vertical */
+
+  /* Atalho */
+  place-self: start end;
+}
+
+/* Atalho para container */
+.container-centered {
+  place-content: center; /* align + justify content */
+  place-items: center; /* align + justify items */
+}
+              </div>
+            </div>
+
+            <div id="align-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Grid centralizado --&gt;
+&lt;div class="container"&gt;
+  &lt;div class="item"&gt;1&lt;/div&gt;
+  &lt;div class="item"&gt;2&lt;/div&gt;
+  &lt;div class="item"&gt;3&lt;/div&gt;
+  
+  &lt;!-- Item com alinhamento especial --&gt;
+  &lt;div class="item item-special"&gt;
+    Special
+  &lt;/div&gt;
+  
+  &lt;div class="item"&gt;5&lt;/div&gt;
+  &lt;div class="item"&gt;6&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid totalmente centralizado --&gt;
+&lt;div class="container-centered"&gt;
+  &lt;div class="item"&gt;A&lt;/div&gt;
+  &lt;div class="item"&gt;B&lt;/div&gt;
+  &lt;div class="item"&gt;C&lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-responsive')"
+              >
+                Próximo: Responsivo
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-items')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Responsive -->
+      <section
+        class="content-section"
+        id="grid-responsive"
+        data-section="grid-responsive"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Auto-Fit</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                    gap: 12px;
+                    width: 100%;
+                    max-width: 450px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    1
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    2
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    3
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    4
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    5
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    6
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 16px;
+                    text-align: center;
+                    font-size: 0.85rem;
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Redimensione a janela!
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+/* Sem media queries! */
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Responsivo</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Avançado</span>
+            </div>
+
+            <h1 class="heading-1">Grid Responsivo</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Crie layouts que se adaptam automaticamente sem media queries.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">🔥 O Snippet Mais Famoso</h3>
+
+            <div
+              class="card"
+              style="
+                background-color: #d1ecf1;
+                border-left: 4px solid #0c5460;
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="code-block" style="background: #0c5460">
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+              </div>
+              <p
+                class="body-base"
+                style="margin-top: var(--space-4); color: #0c5460"
+              >
+                <strong>Sem media queries!</strong> Adapta-se automaticamente ao
+                tamanho da tela.
+              </p>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              auto-fit vs auto-fill
+            </h3>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-4);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <div class="label">auto-fill</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Cria colunas vazias extras para preencher o espaço
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="label">auto-fit</div>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Expande os itens existentes para preencher o espaço (mais
+                  comum)
+                </p>
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              minmax()
+            </h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Define tamanho mínimo e máximo:
+            </p>
+
+            <div class="code-block" style="margin: var(--space-4) 0">
+/* Min 200px, Max 1fr (flexível) */
+grid-template-columns: repeat(3, minmax(200px, 1fr));
+
+/* Min 150px, Max 300px */
+grid-template-columns: minmax(150px, 300px) 1fr 1fr;
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                ✨ Resultado
+              </h4>
+              <p class="body-base" style="color: var(--color-text-secondary)">
+                Grid que adapta o número de colunas automaticamente baseado no
+                espaço disponível, mantendo cada coluna entre o tamanho mínimo e
+                máximo.
+              </p>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'responsive-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'responsive-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="responsive-css" class="tab-content active">
+              <div class="code-block">
+/* Responsivo sem media queries! */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Variações */
+.cards-small {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.cards-large {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Com limite máximo */
+.cards-limited {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 400px));
+}
+
+/* Mobile-first com media query */
+@media (min-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+              </div>
+            </div>
+
+            <div id="responsive-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Grid responsivo automático --&gt;
+&lt;div class="responsive-grid"&gt;
+  &lt;div class="card"&gt;
+    &lt;img
+      src="https://images.pexels.com/photos/3373724/pexels-photo-3373724.jpeg"
+      alt="Product 1"
+    /&gt;
+    &lt;h3&gt;Product 1&lt;/h3&gt;
+    &lt;p&gt;$29.99&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card"&gt;
+    &lt;img
+      src="https://images.pexels.com/photos/3373726/pexels-photo-3373726.jpeg"
+      alt="Product 2"
+    /&gt;
+    &lt;h3&gt;Product 2&lt;/h3&gt;
+    &lt;p&gt;$39.99&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card"&gt;
+    &lt;img
+      src="https://images.pexels.com/photos/3373717/pexels-photo-3373717.jpeg"
+      alt="Product 3"
+    /&gt;
+    &lt;h3&gt;Product 3&lt;/h3&gt;
+    &lt;p&gt;$49.99&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class="card"&gt;
+    &lt;img
+      src="https://images.pexels.com/photos/5994302/pexels-photo-5994302.jpeg"
+      alt="Product 4"
+    /&gt;
+    &lt;h3&gt;Product 4&lt;/h3&gt;
+    &lt;p&gt;$59.99&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Adicione quantos cards quiser! O grid adapta automaticamente --&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-advanced')"
+              >
+                Próximo: Avançado
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-alignment')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Advanced -->
+      <section
+        class="content-section"
+        id="grid-advanced"
+        data-section="grid-advanced"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div class="example-showcase">
+              <div class="example-showcase__label">Dense Packing</div>
+              <div class="example-showcase__visual">
+                <div
+                  style="
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    grid-auto-flow: dense;
+                    gap: 10px;
+                    width: 100%;
+                    max-width: 400px;
+                  "
+                >
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    1
+                  </div>
+                  <div
+                    style="
+                      grid-column: span 2;
+                      background: #ff6b6b;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    2
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    3
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    4
+                  </div>
+                  <div
+                    style="
+                      background: #667eea;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    5
+                  </div>
+                  <div
+                    style="
+                      grid-column: span 2;
+                      background: #4ecdc4;
+                      height: 80px;
+                      border-radius: var(--radius-md);
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      color: white;
+                      font-weight: bold;
+                    "
+                  >
+                    6
+                  </div>
+                </div>
+              </div>
+              <div class="example-showcase__code">
+                <div class="code-block">
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: dense;
+  /* Preenche buracos automaticamente */
+}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Avançado</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Avançado</span>
+            </div>
+
+            <h1 class="heading-1">Propriedades Avançadas</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Recursos poderosos para casos de uso complexos.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">grid-auto-flow</h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Controla como itens são colocados automaticamente:
+            </p>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-4);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <code class="code-inline">grid-auto-flow: row;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Preenche por linha (padrão)
+                </p>
+              </div>
+
+              <div class="card">
+                <code class="code-inline">grid-auto-flow: column;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Preenche por coluna
+                </p>
+              </div>
+
+              <div class="card">
+                <code class="code-inline">grid-auto-flow: dense;</code>
+                <p
+                  class="body-small"
+                  style="
+                    margin-top: var(--space-2);
+                    color: var(--color-text-secondary);
+                  "
+                >
+                  Preenche buracos (pode alterar ordem visual)
+                </p>
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              grid-auto-rows / grid-auto-columns
+            </h3>
+
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Define o tamanho de linhas/colunas implícitas:
+            </p>
+
+            <div class="code-block" style="margin: var(--space-4) 0">
+.container {
+  grid-template-columns: 200px 200px;
+  grid-auto-columns: 150px;  /* Colunas extras terão 150px */
+  grid-auto-rows: minmax(100px, auto);  /* Linhas extras têm min 100px */
+}
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              Funções Úteis
+            </h3>
+
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-3);
+                margin: var(--space-6) 0;
+              "
+            >
+              <div class="card">
+                <div class="label">repeat()</div>
+                <code
+                  class="code-inline"
+                  style="margin-top: var(--space-2); display: block"
+                  >repeat(3, 100px) → 100px 100px 100px</code
+                >
+              </div>
+
+              <div class="card">
+                <div class="label">minmax()</div>
+                <code
+                  class="code-inline"
+                  style="margin-top: var(--space-2); display: block"
+                  >minmax(200px, 1fr) → mín 200px, máx flexível</code
+                >
+              </div>
+
+              <div class="card">
+                <div class="label">fit-content()</div>
+                <code
+                  class="code-inline"
+                  style="margin-top: var(--space-2); display: block"
+                  >fit-content(300px) → ajusta ao conteúdo até 300px</code
+                >
+              </div>
+
+              <div class="card">
+                <div class="label">min-content / max-content</div>
+                <code
+                  class="code-inline"
+                  style="margin-top: var(--space-2); display: block"
+                  >Tamanho baseado no conteúdo</code
+                >
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                🎯 Exemplo Combinado
+              </h4>
+              <div
+                class="code-block"
+                style="
+                  margin-top: var(--space-3);
+                  background: var(--color-primary);
+                "
+              >
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: minmax(200px, auto);
+  grid-auto-flow: dense;
+  gap: 20px;
+}
+              </div>
+            </div>
+
+            <div class="tabs" style="margin: var(--space-6) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'advanced-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'advanced-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="advanced-css" class="tab-content active">
+              <div class="code-block">
+/* Grid com propriedades avançadas */
+.advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(100px, auto);
+  grid-auto-flow: dense;
+  gap: 15px;
+}
+
+.item {
+  background-color: #e0e0e0;
+  border: 1px solid #ccc;
+  padding: 10px;
+}
+
+/* Items de tamanhos variados */
+.item-2x1 {
+  grid-column: span 2;
+}
+
+.item-1x2 {
+  grid-row: span 2;
+}
+
+.item-2x2 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* Grid com auto-flow column */
+.vertical-grid {
+  display: grid;
+  grid-template-rows: repeat(3, 100px);
+  grid-auto-flow: column;
+  grid-auto-columns: 200px;
+  gap: 10px;
+  margin-top: 50px;
+}
+
+/* Funções úteis */
+.smart-grid {
+  display: grid;
+  grid-template-columns: fit-content(200px) minmax(200px, 1fr) max-content;
+  gap: 20px;
+}
+              </div>
+            </div>
+
+            <div id="advanced-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;!-- Grid com dense packing --&gt;
+&lt;div class="advanced-grid"&gt;
+  &lt;div class="item"&gt;1&lt;/div&gt;
+  
+  &lt;!-- Item 2x2 --&gt;
+  &lt;div class="item item-2x2"&gt;
+    Large Item
+  &lt;/div&gt;
+  
+  &lt;div class="item"&gt;3&lt;/div&gt;
+  
+  &lt;!-- Item largo --&gt;
+  &lt;div class="item item-2x1"&gt;
+    Wide Item
+  &lt;/div&gt;
+  
+  &lt;div class="item"&gt;5&lt;/div&gt;
+  
+  &lt;!-- Item alto --&gt;
+  &lt;div class="item item-1x2"&gt;
+    Tall Item
+  &lt;/div&gt;
+  
+  &lt;div class="item"&gt;7&lt;/div&gt;
+  &lt;div class="item"&gt;8&lt;/div&gt;
+  &lt;div class="item"&gt;9&lt;/div&gt;
+  &lt;div class="item"&gt;10&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Grid vertical --&gt;
+&lt;div class="vertical-grid"&gt;
+  &lt;div class="item"&gt;A&lt;/div&gt;
+  &lt;div class="item"&gt;B&lt;/div&gt;
+  &lt;div class="item"&gt;C&lt;/div&gt;
+  
+  &lt;!-- Continua em novas colunas --&gt;
+  &lt;div class="item"&gt;D&lt;/div&gt;
+  &lt;div class="item"&gt;E&lt;/div&gt;
+  &lt;div class="item"&gt;F&lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-primary"
+                onclick="navigateToSection('grid-examples')"
+              >
+                Próximo: Exemplos
+              </button>
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-responsive')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Grid Examples -->
+      <section
+        class="content-section"
+        id="grid-examples"
+        data-section="grid-examples"
+      >
+        <div class="split-layout">
+          <div class="split-layout__visual">
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-6);
+                width: 100%;
+                max-width: 500px;
+              "
+            >
+              <div class="example-showcase">
+                <div class="example-showcase__label">Holy Grail Layout</div>
+                <div class="example-showcase__visual">
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-areas:
+                        'header header header'
+                        'nav main aside'
+                        'footer footer footer';
+                      grid-template-columns: 80px 1fr 80px;
+                      grid-template-rows: 50px 150px 40px;
+                      gap: 8px;
+                      width: 100%;
+                      max-width: 380px;
+                    "
+                  >
+                    <div
+                      style="
+                        grid-area: header;
+                        background: #667eea;
+                        border-radius: var(--radius-sm);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 0.8rem;
+                      "
+                    >
+                      Header
+                    </div>
+                    <div
+                      style="
+                        grid-area: nav;
+                        background: #4ecdc4;
+                        border-radius: var(--radius-sm);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 0.8rem;
+                        writing-mode: vertical-rl;
+                      "
+                    >
+                      Nav
+                    </div>
+                    <div
+                      style="
+                        grid-area: main;
+                        background: #45b7d1;
+                        border-radius: var(--radius-sm);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 0.8rem;
+                      "
+                    >
+                      Main
+                    </div>
+                    <div
+                      style="
+                        grid-area: aside;
+                        background: #4ecdc4;
+                        border-radius: var(--radius-sm);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 0.8rem;
+                        writing-mode: vertical-rl;
+                      "
+                    >
+                      Aside
+                    </div>
+                    <div
+                      style="
+                        grid-area: footer;
+                        background: #96ceb4;
+                        border-radius: var(--radius-sm);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-weight: bold;
+                        font-size: 0.8rem;
+                      "
+                    >
+                      Footer
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="example-showcase">
+                <div class="example-showcase__label">Card Grid</div>
+                <div class="example-showcase__visual">
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(100px, 1fr)
+                      );
+                      gap: 10px;
+                      width: 100%;
+                      max-width: 300px;
+                    "
+                  >
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #667eea 0%,
+                          #764ba2 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #f093fb 0%,
+                          #f5576c 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #4facfe 0%,
+                          #00f2fe 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #43e97b 0%,
+                          #38f9d7 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #fa709a 0%,
+                          #fee140 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                    <div
+                      style="
+                        background: linear-gradient(
+                          135deg,
+                          #30cfd0 0%,
+                          #330867 100%
+                        );
+                        height: 60px;
+                        border-radius: var(--radius-md);
+                      "
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-layout__content">
+            <div class="breadcrumb">
+              <div class="breadcrumb__item">
+                <a href="#grid" class="breadcrumb__link">CSS Grid</a>
+                <span class="breadcrumb__separator">/</span>
+              </div>
+              <div class="breadcrumb__item">
+                <span>Exemplos Práticos</span>
+              </div>
+            </div>
+
+            <div style="margin-bottom: var(--space-4)">
+              <span class="badge badge-accent">Exemplos</span>
+            </div>
+
+            <h1 class="heading-1">Exemplos Práticos</h1>
+
+            <p
+              class="body-large"
+              style="
+                margin: var(--space-6) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Padrões comuns e layouts prontos para usar.
+            </p>
+
+            <div class="divider"></div>
+
+            <h3 class="heading-4">1. Holy Grail Layout</h3>
+            <p
+              class="body-base"
+              style="
+                margin: var(--space-3) 0;
+                color: var(--color-text-secondary);
+              "
+            >
+              Layout clássico com header, footer, nav, main e sidebar:
+            </p>
+
+            <div class="tabs" style="margin: var(--space-4) 0">
+              <button class="tab active" onclick="switchTab(event, 'holy-css')">
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'holy-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="holy-css" class="tab-content active">
+              <div class="code-block">
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav main aside"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 200px;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  gap: 1rem;
+}
+
+.header { grid-area: header; }
+.nav { grid-area: nav; }
+.main { grid-area: main; }
+.aside { grid-area: aside; }
+.footer { grid-area: footer; }
+              </div>
+            </div>
+
+            <div id="holy-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="container"&gt;
+  &lt;header class="header"&gt;
+    &lt;h1&gt;Site Header&lt;/h1&gt;
+  &lt;/header&gt;
+  
+  &lt;nav class="nav"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+  
+  &lt;main class="main"&gt;
+    &lt;h2&gt;Main Content&lt;/h2&gt;
+    &lt;p&gt;Your content here...&lt;/p&gt;
+  &lt;/main&gt;
+  
+  &lt;aside class="aside"&gt;
+    &lt;h3&gt;Sidebar&lt;/h3&gt;
+    &lt;p&gt;Extra info...&lt;/p&gt;
+  &lt;/aside&gt;
+  
+  &lt;footer class="footer"&gt;
+    &lt;p&gt;&copy; 2025 Your Site&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              2. Card Grid Responsivo
+            </h3>
+
+            <div class="tabs" style="margin: var(--space-4) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'cards-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'cards-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="cards-css" class="tab-content active">
+              <div class="code-block">
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+              </div>
+            </div>
+
+            <div id="cards-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;
+    &lt;img src="image1.jpg" alt="Product 1"&gt;
+    &lt;h3&gt;Product 1&lt;/h3&gt;
+    &lt;p&gt;Description here...&lt;/p&gt;
+    &lt;button&gt;Buy Now&lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="card"&gt;
+    &lt;img src="image2.jpg" alt="Product 2"&gt;
+    &lt;h3&gt;Product 2&lt;/h3&gt;
+    &lt;p&gt;Description here...&lt;/p&gt;
+    &lt;button&gt;Buy Now&lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="card"&gt;
+    &lt;img src="image3.jpg" alt="Product 3"&gt;
+    &lt;h3&gt;Product 3&lt;/h3&gt;
+    &lt;p&gt;Description here...&lt;/p&gt;
+    &lt;button&gt;Buy Now&lt;/button&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- Adicione mais cards... --&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              3. Dashboard Layout
+            </h3>
+
+            <div class="tabs" style="margin: var(--space-4) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'dashboard-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'dashboard-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="dashboard-css" class="tab-content active">
+              <div class="code-block">
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.widget-large {
+  grid-column: span 8;
+}
+
+.widget-small {
+  grid-column: span 4;
+}
+
+.widget-full {
+  grid-column: 1 / -1;
+}
+
+.widget {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+              </div>
+            </div>
+
+            <div id="dashboard-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="dashboard"&gt;
+  &lt;div class="widget widget-full"&gt;
+    &lt;h2&gt;Analytics Overview&lt;/h2&gt;
+    &lt;p&gt;Key metrics and statistics&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="widget widget-large"&gt;
+    &lt;h3&gt;Sales Chart&lt;/h3&gt;
+    &lt;!-- Chart here --&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="widget widget-small"&gt;
+    &lt;h3&gt;Quick Stats&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Users: 1,234&lt;/li&gt;
+      &lt;li&gt;Sales: $45,678&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="widget widget-small"&gt;
+    &lt;h3&gt;Tasks&lt;/h3&gt;
+    &lt;p&gt;5 pending tasks&lt;/p&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="widget widget-large"&gt;
+    &lt;h3&gt;Recent Activity&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li&gt;User signed up&lt;/li&gt;
+      &lt;li&gt;Order completed&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              4. Masonry-like Grid
+            </h3>
+
+            <div class="tabs" style="margin: var(--space-4) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'masonry-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'masonry-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="masonry-css" class="tab-content active">
+              <div class="code-block">
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-auto-rows: 20px;
+  gap: 10px;
+}
+
+img {
+  height: 100%;
+}
+
+.item {
+  display: flex;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Ajustar altura por item */
+.item-small {
+  grid-row: span 8;
+}
+
+.item-medium {
+  grid-row: span 12;
+}
+
+.item-large {
+  grid-row: span 16;
+}
+              </div>
+            </div>
+
+            <div id="masonry-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="masonry"&gt;
+  &lt;div class="item item-medium"&gt;
+    &lt;img src="https://images.pexels.com/photos/2638026/pexels-photo-2638026.jpeg" alt="Photo 1"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="item item-large"&gt;
+    &lt;img src="https://images.pexels.com/photos/6020737/pexels-photo-6020737.jpeg" alt="Photo 2"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="item item-small"&gt;
+    &lt;img src="https://images.pexels.com/photos/5602704/pexels-photo-5602704.jpeg" alt="Photo 3"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="item item-medium"&gt;
+    &lt;img src="https://images.pexels.com/photos/22809628/pexels-photo-22809628.jpeg" alt="Photo 4"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="item item-large"&gt;
+    &lt;img src="https://images.pexels.com/photos/7144389/pexels-photo-7144389.jpeg" alt="Photo 5"&gt;
+  &lt;/div&gt;
+  
+  &lt;div class="item item-small"&gt;
+    &lt;img src="https://images.pexels.com/photos/9582084/pexels-photo-9582084.jpeg" alt="Photo 6"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <h3 class="heading-4" style="margin-top: var(--space-8)">
+              5. Magazine Layout
+            </h3>
+
+            <div class="tabs" style="margin: var(--space-4) 0">
+              <button
+                class="tab active"
+                onclick="switchTab(event, 'magazine-css')"
+              >
+                CSS
+              </button>
+              <button class="tab" onclick="switchTab(event, 'magazine-html')">
+                HTML
+              </button>
+            </div>
+
+            <div id="magazine-css" class="tab-content active">
+              <div class="code-block">
+.magazine {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
+
+.featured {
+  grid-column: 1 / 5;
+  grid-row: 1 / 3;
+}
+
+.article {
+  grid-column: span 2;
+}
+
+.article-full {
+  grid-column: 1 / -1;
+}
+
+.content-box {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+              </div>
+            </div>
+
+            <div id="magazine-html" class="tab-content" style="display: none">
+              <div class="code-block">
+&lt;div class="magazine"&gt;
+  &lt;article class="content-box featured"&gt;
+    &lt;img src="featured.jpg" alt="Featured"&gt;
+    &lt;div class="content"&gt;
+      &lt;h2&gt;Featured Article&lt;/h2&gt;
+      &lt;p&gt;Main story goes here...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class="content-box article"&gt;
+    &lt;img src="article1.jpg" alt="Article 1"&gt;
+    &lt;div class="content"&gt;
+      &lt;h3&gt;Article Title 1&lt;/h3&gt;
+      &lt;p&gt;Summary...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class="content-box article"&gt;
+    &lt;img src="article2.jpg" alt="Article 2"&gt;
+    &lt;div class="content"&gt;
+      &lt;h3&gt;Article Title 2&lt;/h3&gt;
+      &lt;p&gt;Summary...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class="content-box article"&gt;
+    &lt;img src="article3.jpg" alt="Article 3"&gt;
+    &lt;div class="content"&gt;
+      &lt;h3&gt;Article Title 3&lt;/h3&gt;
+      &lt;p&gt;Summary...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+  
+  &lt;article class="content-box article-full"&gt;
+    &lt;div class="content"&gt;
+      &lt;h3&gt;Full Width Article&lt;/h3&gt;
+      &lt;p&gt;Spanning entire width...&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                background-color: var(--color-surface);
+                margin: var(--space-6) 0;
+              "
+            >
+              <h4 class="heading-5" style="margin-bottom: var(--space-3)">
+                🎨 Dica Pro
+              </h4>
+              <p class="body-base" style="color: var(--color-text-secondary)">
+                Combine Grid para layout geral e Flexbox para componentes
+                internos. Grid é perfeito para estrutura 2D, Flexbox para
+                alinhamento 1D.
+              </p>
+            </div>
+
+            <div class="flex gap-4 my-4">
+              <button
+                class="btn btn-ghost"
+                onclick="navigateToSection('grid-advanced')"
+              >
+                Voltar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add more sections as needed -->
+    </main>
+
+    <script>
+      // Navigation functionality
+      const navToggle = document.getElementById("navToggle");
+      const navMain = document.getElementById("navMain");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const sections = document.querySelectorAll(".content-section");
+
+      // Toggle navigation
+      navToggle.addEventListener("click", () => {
+        navToggle.classList.toggle("active");
+        navMain.classList.toggle("open");
+      });
+
+      // Navigate to section
+      function navigateToSection(sectionId) {
+        // Hide all sections
+        sections.forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        // Show target section
+        const targetSection = document.getElementById(sectionId);
+        if (targetSection) {
+          targetSection.classList.add("active");
+        }
+
+        // Update active nav link
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+          if (link.dataset.section === sectionId) {
+            link.classList.add("active");
+          }
+        });
+
+        // Close mobile menu
+        if (window.innerWidth <= 768) {
+          navToggle.classList.remove("active");
+          navMain.classList.remove("open");
+        }
+
+        // Update URL without reload
+        history.pushState(null, "", `#${sectionId}`);
+      }
+
+      // Handle nav link clicks
+      navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const sectionId = link.dataset.section;
+          navigateToSection(sectionId);
+        });
+      });
+
+      // Handle browser back/forward
+      window.addEventListener("popstate", () => {
+        const hash = window.location.hash.slice(1) || "intro";
+        navigateToSection(hash);
+      });
+
+      // Handle initial load with hash
+      window.addEventListener("DOMContentLoaded", () => {
+        const hash = window.location.hash.slice(1);
+        if (hash) {
+          navigateToSection(hash);
+        }
+      });
+
+      // Close nav when clicking outside (mobile)
+      document.addEventListener("click", (e) => {
+        if (
+          window.innerWidth <= 768 &&
+          !navMain.contains(e.target) &&
+          !navToggle.contains(e.target) &&
+          navMain.classList.contains("open")
+        ) {
+          navToggle.classList.remove("active");
+          navMain.classList.remove("open");
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navMain.classList.contains("open")) {
+          navToggle.classList.remove("active");
+          navMain.classList.remove("open");
+        }
+      });
+
+      // Tab switching function for code examples
+      function switchTab(event, tabId) {
+        // Get the parent tabs container
+        const tabsContainer = event.target.parentElement;
+
+        // Remove active class from all tabs in this container only
+        const tabs = tabsContainer.querySelectorAll(".tab");
+        tabs.forEach((tab) => tab.classList.remove("active"));
+
+        // Add active class to clicked tab
+        event.target.classList.add("active");
+
+        // Find all sibling tab-content elements (next siblings of the tabs container)
+        let sibling = tabsContainer.nextElementSibling;
+        const tabContents = [];
+
+        while (
+          sibling &&
+          sibling.classList &&
+          sibling.classList.contains("tab-content")
+        ) {
+          tabContents.push(sibling);
+          sibling = sibling.nextElementSibling;
+        }
+
+        // Hide all related tab contents
+        tabContents.forEach((content) => {
+          content.style.display = "none";
+          content.classList.remove("active");
+        });
+
+        // Show the selected tab content
+        const selectedContent = document.getElementById(tabId);
+        if (selectedContent) {
+          selectedContent.style.display = "block";
+          selectedContent.classList.add("active");
+        }
+      }
+    </script>
+  </body>
+</html>
